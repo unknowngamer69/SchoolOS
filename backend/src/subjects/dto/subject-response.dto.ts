@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { $Enums, Subject } from '../../../generated/prisma';
-import { ClassBaseResponseDto } from '../../class/dto';
+import { ClassBaseResponseDto } from '../../classes/dto';
 
 export class SubjectBaseResponseDto implements Subject {
   @ApiProperty()

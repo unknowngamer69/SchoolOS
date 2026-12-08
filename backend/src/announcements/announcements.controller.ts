@@ -35,13 +35,18 @@ export class AnnouncementsController {
     return this.announcementsService.create(createAnnouncementDto, user);
   }
 
+  @ApiOperation({
+    summary: 'Find all announcement',
+    description: 'Find all announcement where user is a target audience',
+  })
+  @ApiResponse({ type: [AnnouncementResponseDto], status: 200 })
   @Get()
-  findAll() {
-    return this.announcementsService.findAll();
+  findAll(@GetUser() user: User) {
+    return this.announcementsService.findAll(user);
   }
 
-  findOne(@Param('id') id: string) {
-    return this.announcementsService.findOne(+id);
+  findOne(@Param('id') id: string, @GetUser() user: User) {
+    return this.announcementsService.findOne(id, user);
   }
 
   @Roles(['school_admin'])
@@ -49,13 +54,14 @@ export class AnnouncementsController {
   update(
     @Param('id') id: string,
     @Body() updateAnnouncementDto: UpdateAnnouncementDto,
+    @GetUser() user: User,
   ) {
-    return this.announcementsService.update(+id, updateAnnouncementDto);
+    return this.announcementsService.update(id, updateAnnouncementDto, user);
   }
 
   @Roles(['school_admin'])
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.announcementsService.remove(+id);
+  remove(@Param('id') id: string, @GetUser() user: User) {
+    return this.announcementsService.remove(id, user);
   }
 }

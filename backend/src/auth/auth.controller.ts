@@ -22,6 +22,7 @@ export class AuthController {
     summary: 'Register a school',
     description: 'Register a school and your account under the school',
   })
+  @ApiResponse({ type: LoginResponseDto, status: 201 })
   @Post('signup')
   signup(@Body() signupDto: SignupDto) {
     return this.authService.signup(signupDto);

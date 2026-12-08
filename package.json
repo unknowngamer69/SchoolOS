@@ -19,8 +19,8 @@
     "build": "pnpm --filter frontend build && pnpm --filter server build"
   },
   "dependencies": {
-    "concurrently": "^10.0.6",
-    "dotenv": "^18.0.8",
+    "concurrently": "^10.0.7",
+    "dotenv": "^18.0.10",
     "radix-ui": "^1.8.1"
   }
 }

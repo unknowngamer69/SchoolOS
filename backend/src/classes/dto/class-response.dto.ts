@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { $Enums, Class } from '../../../generated/prisma';
-import { StaffResponseDto } from '../../staff/dto';
+import { StaffResponseDto } from '../../staffs/dto';
 
 export class ClassBaseResponseDto implements Class {
   @ApiProperty()

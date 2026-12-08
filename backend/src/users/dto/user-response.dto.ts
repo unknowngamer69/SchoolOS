@@ -8,7 +8,7 @@ import {
 import { $Enums, User } from '../../../generated/prisma';
 import { StudentBaseResponseDto } from '../../students/dto';
 import { GuardianBaseResponseDto } from '../../parents/dto';
-import { StaffBaseResponseDto } from '../../staff/dto';
+import { StaffBaseResponseDto } from '../../staffs/dto';
 
 type UserRole = $Enums.UserRole;
 type StaffRole = 'teacher' | 'school_admin';

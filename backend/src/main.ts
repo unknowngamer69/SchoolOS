@@ -30,6 +30,7 @@ async function bootstrap() {
     .setDescription('SchoolOS API documentation')
     .setVersion('1.0.0')
     .addBearerAuth()
+    .addServer(process.env.APP_URL!)
     .addGlobalResponse({ status: '4XX', type: ErrorResponseDto })
     .addGlobalResponse({ status: '5XX', type: ErrorResponseDto })
     .build();
